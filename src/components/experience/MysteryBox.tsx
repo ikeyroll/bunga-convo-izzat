@@ -117,7 +117,7 @@ export function MysteryBox({
           animate={boxAnimate}
           transition={boxTransition}
           whileTap={isOpening ? undefined : { scale: 0.93 }}
-          className="relative w-[290px] sm:w-[304px] aspect-square flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F6D98E]/80 rounded-3xl"
+          className="relative w-[308px] sm:w-[322px] aspect-square flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F6D98E]/80 rounded-3xl"
         >
           {/* Radiant golden light leaking on tap 2 & bursting on tap 3 */}
           <motion.div

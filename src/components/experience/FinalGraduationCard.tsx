@@ -316,7 +316,7 @@ export function FinalGraduationCard({
         <div className="relative z-10 flex-1 min-h-0 mx-2.5 mt-3.5 mb-2.5 flex flex-col">
           {/* Cloud-arched creamy ivory sheet */}
           <div
-            className="relative flex-1 min-h-0 rounded-[24px] rounded-t-[36px] flex flex-col justify-between px-4 pt-2.5 pb-2 overflow-visible shadow-[0_10px_28px_rgba(122,148,198,0.28)] border border-[#FFFDF9]"
+            className="relative flex-1 min-h-0 rounded-[24px] rounded-t-[36px] flex flex-col items-center justify-evenly px-4 pt-3 pb-4 overflow-visible shadow-[0_10px_28px_rgba(122,148,198,0.28)] border border-[#FFFDF9]"
             style={{
               background:
                 "linear-gradient(180deg, #FFFDFB 0%, #FFFBF4 65%, #FFF6E9 100%)",
@@ -336,7 +336,7 @@ export function FinalGraduationCard({
             </svg>
 
             {/* HEADER: Graduation Cap + Golden Laurels + "Congratulations on Your Graduation! ♡" */}
-            <div className="relative z-10 flex flex-col items-center text-center pt-0.5 shrink-0">
+            <div className="relative z-10 w-full flex flex-col items-center text-center pt-0.5 shrink-0">
               {/* Tilted Graduation Cap floating top-left of title */}
               <svg
                 width="42"
@@ -344,7 +344,7 @@ export function FinalGraduationCard({
                 viewBox="0 0 54 36"
                 fill="none"
                 aria-hidden="true"
-                className="absolute -top-3 left-[11%] -rotate-12 drop-shadow-[0_3px_4px_rgba(48,58,72,0.22)]"
+                className="absolute -top-3 left-[10%] -rotate-12 drop-shadow-[0_3px_4px_rgba(48,58,72,0.22)]"
               >
                 <path
                   d="M27 4 L50 13 L27 22 L4 13 Z"
@@ -374,7 +374,7 @@ export function FinalGraduationCard({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.16, duration: 0.45 }}
-                  className="font-note font-bold text-[#4F3B33] text-center leading-[1.12] -rotate-[1.5deg] text-[clamp(1.22rem,5.4vw,1.52rem)] tracking-[-0.01em]"
+                  className="font-note font-bold text-[#4F3B33] text-center leading-[1.12] -rotate-[1.5deg] text-[clamp(1.26rem,5.6vw,1.58rem)] tracking-[-0.01em]"
                 >
                   <span className="block">{note.headingLine1}</span>
                   <span className="block">{note.headingLine2}</span>
@@ -384,21 +384,32 @@ export function FinalGraduationCard({
               </div>
             </div>
 
-            {/* MIDDLE: Handwritten Personal Note (exact text from reference, sized cleanly for phone) */}
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.28, duration: 0.5 }}
-              className="relative z-10 mt-2 px-2.5 flex flex-col gap-2 font-note text-[#4A3934] text-[clamp(0.88rem,3.85vw,1.02rem)] leading-[1.36]"
-            >
-              {/* Tiny decorative stars beside note */}
+            {/* CENTER HERO: Big Centered Chibi Graduate Holding Bouquet (no empty gap!) */}
+            <div className="relative z-20 w-full flex items-center justify-center my-0.5 shrink-0">
+              {/* Soft warm halo behind character */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute w-56 h-56 rounded-full blur-2xl opacity-90"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(255,248,225,0.98) 0%, rgba(196,216,247,0.42) 58%, transparent 80%)",
+                }}
+              />
+
+              {/* Flanking stars & sparkles around centered character */}
               <FloatingStar
-                size={18}
-                className="absolute -left-2 top-8 z-10"
+                size={22}
+                className="absolute left-2 top-6 z-10"
                 delay={0.4}
                 reducedMotion={reducedMotion}
               />
-              <GoldSparkle size={13} className="absolute -right-1 top-14 z-10" />
+              <GoldSparkle size={14} className="absolute right-3 top-8 z-10" />
+              <FloatingStar
+                size={18}
+                className="absolute right-4 bottom-8 z-10"
+                delay={1.0}
+                reducedMotion={reducedMotion}
+              />
               {/* Tiny floating blue flower bud on right margin like reference */}
               <svg
                 width="20"
@@ -406,61 +417,44 @@ export function FinalGraduationCard({
                 viewBox="0 0 24 20"
                 fill="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-1.5 bottom-1 opacity-85"
+                className="pointer-events-none absolute left-3 bottom-9 opacity-85"
               >
                 <ellipse cx="10" cy="8" rx="6.5" ry="4.5" transform="rotate(20 10 8)" fill="#9CB6E8" />
                 <path d="M15 11 L21 15" stroke="#8CA890" strokeWidth="2" strokeLinecap="round" />
               </svg>
 
-              <p className="font-bold text-[#46342E]">{note.salutation}</p>
+              <GraduateCharacter
+                size={225}
+                holdingBouquet
+                happyEyes
+                interactive
+                onPlaySfx={onPlaySfx}
+                onSparkle={onSparkle}
+                reducedMotion={reducedMotion}
+              />
+            </div>
+
+            {/* LOWER: Handwritten Personal Note neatly below the character */}
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.28, duration: 0.5 }}
+              className="relative z-10 w-full px-2 flex flex-col gap-1.5 font-note text-[#4A3934] text-center text-[clamp(0.86rem,3.75vw,0.98rem)] leading-[1.34]"
+            >
+              <p className="font-bold text-[#46342E] text-[clamp(0.95rem,4vw,1.06rem)]">
+                {note.salutation}
+              </p>
 
               {note.paragraphs.map((paragraph, idx) => (
-                <p key={idx} className="font-normal">
+                <p key={idx} className="font-normal text-balance">
                   {paragraph}
                 </p>
               ))}
+
+              <p className="mt-1 font-bold text-[#46342E] text-[clamp(0.95rem,4.1vw,1.08rem)] leading-[1.2]">
+                {note.closing}
+              </p>
             </motion.div>
-
-            {/* LOWER STORYBOOK STAGE: Chibi Graduate Hugging Bouquet + Closing Line */}
-            <div className="relative z-20 flex-1 min-h-[148px] w-full flex items-end justify-between mt-1 pt-1">
-              {/* Left: Chibi Graduate Holding Bouquet (overlapping bottom-left like reference) */}
-              <div className="relative -ml-3 -mb-3 shrink-0 z-20">
-                {/* Soft warm glow behind character */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-full blur-xl opacity-80"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(255,248,225,0.95) 0%, rgba(196,216,247,0.45) 60%, transparent 80%)",
-                  }}
-                />
-                <GraduateCharacter
-                  size={168}
-                  holdingBouquet
-                  happyEyes
-                  interactive
-                  onPlaySfx={onPlaySfx}
-                  onSparkle={onSparkle}
-                  reducedMotion={reducedMotion}
-                />
-              </div>
-
-              {/* Right: Closing handwritten line + warm sparkles */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.42, duration: 0.45 }}
-                className="relative flex-1 flex flex-col items-end justify-end pb-5 pr-1 text-right z-20"
-              >
-                <GoldSparkle size={14} className="mb-2 mr-2" />
-                <p className="font-note font-bold text-[#46342E] text-[clamp(0.95rem,4.1vw,1.1rem)] leading-[1.22]">
-                  {note.closing}
-                </p>
-                <div className="mt-1.5 flex items-center gap-1.5 text-[10px] font-sans font-semibold tracking-wide text-[#7E8EA9]/85">
-                  <span>{GRADUATION_CONFIG.recipient.editionStamp}</span>
-                </div>
-              </motion.div>
-            </div>
 
             {/* BOTTOM FLOWING CHAMPAGNE-GOLD SATIN RIBBON + TINY LAVENDER HEART */}
             <div

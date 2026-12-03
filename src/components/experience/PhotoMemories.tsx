@@ -72,7 +72,7 @@ function PolaroidCard({
   return (
     <div
       className={`relative bg-[#FFFDF7] rounded-2xl p-3 pb-5 border border-[#EFE5D1] shadow-[0_18px_36px_rgba(48,58,72,0.2)] ${
-        enlarged ? "w-[min(86vw,340px)]" : "w-[248px] sm:w-[266px]"
+        enlarged ? "w-[min(86vw,340px)]" : "w-[276px] sm:w-[296px]"
       }`}
     >
       {/* Cute golden paperclip on top */}
@@ -207,7 +207,7 @@ export function PhotoMemories({
         {/* Stacked Decorative Back Card */}
         <div
           aria-hidden="true"
-          className="absolute w-[240px] sm:w-[258px] h-[300px] rounded-2xl bg-[#F5EDDB]/90 border border-[#E8D8B5] shadow-md rotate-[5deg] translate-x-2 translate-y-1 pointer-events-none"
+          className="absolute w-[268px] sm:w-[288px] h-[332px] rounded-2xl bg-[#F5EDDB]/90 border border-[#E8D8B5] shadow-md rotate-[5deg] translate-x-2 translate-y-1 pointer-events-none"
         />
 
         {/* Active Draggable Polaroid */}

@@ -101,7 +101,7 @@ export function CollectibleReveal({
           className="relative z-20"
         >
           <GraduateCharacter
-            size={285}
+            size={315}
             interactive
             onPlaySfx={onPlaySfx}
             onSparkle={onSparkle}
@@ -114,7 +114,7 @@ export function CollectibleReveal({
           initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.25 }}
-          className="relative -mt-7 w-[276px] h-[48px] pointer-events-none z-10"
+          className="relative -mt-8 w-[290px] h-[50px] pointer-events-none z-10"
         >
           <svg viewBox="0 0 260 56" className="w-full h-full overflow-visible" fill="none">
             <ellipse cx="130" cy="46" rx="116" ry="12" fill="#303A48" fillOpacity="0.14" />

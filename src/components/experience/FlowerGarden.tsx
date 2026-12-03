@@ -132,9 +132,24 @@ export function FlowerGarden({
         })}
 
         {/* Graduate Collectible Character big and centered in the middle receiving the bouquet */}
-        <div className="relative z-20 flex flex-col items-center justify-center pt-6">
+        <div className="relative z-20 flex flex-col items-center justify-center">
+          {/* Celebratory warm golden halo behind character when bouquet is complete */}
+          {bouquetCompleted && (
+            <motion.div
+              aria-hidden="true"
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="pointer-events-none absolute w-80 h-80 rounded-full blur-2xl"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(255,250,224,0.95) 0%, rgba(246,217,142,0.5) 48%, transparent 78%)",
+              }}
+            />
+          )}
+
           <GraduateCharacter
-            size={248}
+            size={bouquetCompleted ? 315 : 275}
             holdingBouquet={bouquetCompleted}
             happyEyes={bouquetCompleted}
             reactSignal={reactSignal}
@@ -146,7 +161,7 @@ export function FlowerGarden({
           {/* Soft miniature garden grass mound */}
           <svg
             viewBox="0 0 260 34"
-            className="-mt-5 w-[250px] h-[30px] pointer-events-none"
+            className="-mt-6 w-[270px] h-[32px] pointer-events-none"
             fill="none"
           >
             <ellipse
