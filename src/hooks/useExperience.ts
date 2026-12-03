@@ -26,7 +26,10 @@ export function useExperience() {
     if (typeof window === "undefined") return;
     const param = new URLSearchParams(window.location.search).get("scene");
     if (param && SCENE_ORDER.includes(param as ExperienceScene)) {
-      setScene(param as ExperienceScene);
+      const raf = requestAnimationFrame(() => {
+        setScene(param as ExperienceScene);
+      });
+      return () => cancelAnimationFrame(raf);
     }
   }, []);
   const [isOpeningBox, setIsOpeningBox] = useState<boolean>(false);

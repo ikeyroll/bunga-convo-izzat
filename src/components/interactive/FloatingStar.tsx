@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import { motion } from "framer-motion";
 
 interface FloatingStarProps {
@@ -18,6 +18,8 @@ export function FloatingStar({
   delay = 0,
   reducedMotion = false,
 }: FloatingStarProps) {
+  const gradId = useId();
+
   return (
     <motion.div
       aria-hidden="true"
@@ -47,7 +49,7 @@ export function FloatingStar({
         className="drop-shadow-[0_4px_8px_rgba(213,179,107,0.35)]"
       >
         <defs>
-          <radialGradient id="starClay" cx="35%" cy="30%" r="70%">
+          <radialGradient id={gradId} cx="35%" cy="30%" r="70%">
             <stop offset="0%" stopColor="#FFF5CC" />
             <stop offset="55%" stopColor="#F6D98E" />
             <stop offset="100%" stopColor="#DFB75F" />
@@ -55,7 +57,7 @@ export function FloatingStar({
         </defs>
         <path
           d="M32 6 C35 6, 38 17, 41 20 C44 23, 56 23, 57 26 C58 29, 48 36, 47 40 C46 44, 50 55, 47 57 C44 59, 36 52, 32 52 C28 52, 20 59, 17 57 C14 55, 18 44, 17 40 C16 36, 6 29, 7 26 C8 23, 20 23, 23 20 C26 17, 29 6, 32 6 Z"
-          fill="url(#starClay)"
+          fill={`url(#${gradId})`}
         />
         {smiling && (
           <g>

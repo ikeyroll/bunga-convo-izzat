@@ -28,7 +28,7 @@ export function GraduateCharacter({
   reducedMotion = false,
   className = "",
 }: GraduateCharacterProps) {
-  const [bounceCount, setBounceCount] = useState(0);
+  const [isBouncing, setIsBouncing] = useState(false);
   const [capWiggle, setCapWiggle] = useState(false);
   const [diplomaGlow, setDiplomaGlow] = useState(false);
 
@@ -37,17 +37,32 @@ export function GraduateCharacter({
   const rotateY = useTransform(smoothDragX, [-90, 90], [-18, 18]);
   const rotateZ = useTransform(smoothDragX, [-90, 90], [-5, 5]);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const triggerBounce = () => {
+    setIsBouncing(true);
+    if (bounceTimerRef.current) clearTimeout(bounceTimerRef.current);
+    bounceTimerRef.current = setTimeout(() => setIsBouncing(false), 480);
+  };
+
+  useEffect(() => {
+    if (reactSignal > 0) {
+      const raf = requestAnimationFrame(() => triggerBounce());
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [reactSignal]);
 
   useEffect(() => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (bounceTimerRef.current) clearTimeout(bounceTimerRef.current);
     };
   }, []);
 
   const handleBodyTap = (e: React.MouseEvent) => {
     if (!interactive) return;
     e.stopPropagation();
-    setBounceCount((c) => c + 1);
+    triggerBounce();
     onPlaySfx?.("squeak");
     onSparkle?.(e.clientX, e.clientY);
   };
@@ -104,14 +119,14 @@ export function GraduateCharacter({
         animate={
           capWiggle
             ? { rotate: [0, -7, 7, -4, 0], y: [0, -10, 0] }
-            : bounceCount > 0 || reactSignal > 0
-            ? { scaleY: [0.9, 1.06, 1], scaleX: [1.08, 0.96, 1], y: [4, -10, 0] }
+            : isBouncing
+            ? { scaleY: [0.9, 1.07, 1], scaleX: [1.08, 0.95, 1], y: [4, -10, 0] }
             : reducedMotion
             ? { y: 0 }
             : { y: [0, -5, 0], scaleY: [1, 1.015, 1] }
         }
         transition={
-          capWiggle || bounceCount > 0 || reactSignal > 0
+          capWiggle || isBouncing
             ? { duration: 0.45, ease: "easeOut" }
             : { duration: 3.4, repeat: Infinity, ease: "easeInOut" }
         }
@@ -122,7 +137,7 @@ export function GraduateCharacter({
         onKeyDown={(e) => {
           if (interactive && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
-            setBounceCount((c) => c + 1);
+            triggerBounce();
             onPlaySfx?.("squeak");
           }
         }}

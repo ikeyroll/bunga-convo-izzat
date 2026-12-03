@@ -40,10 +40,12 @@ function CenteredBouquetBuilder({
   placedFlowers,
   justLandedKey,
   isFinale,
+  isPulsing,
 }: {
   placedFlowers: FlowerType[];
   justLandedKey: number;
   isFinale: boolean;
+  isPulsing: boolean;
 }) {
   const has = (id: FlowerType) => placedFlowers.includes(id);
   const count = placedFlowers.length;
@@ -51,12 +53,11 @@ function CenteredBouquetBuilder({
   return (
     <motion.div
       aria-hidden="true"
-      key={`center-bouquet-${justLandedKey}`}
       initial={false}
       animate={
         isFinale
           ? { scale: [1, 1.12, 1.05], y: [0, -10, -4] }
-          : justLandedKey > 0
+          : isPulsing
             ? { scale: [1, 1.08, 0.96, 1], rotate: [0, -3, 2, 0] }
             : { scale: 1, rotate: 0, y: 0 }
       }
@@ -407,20 +408,13 @@ export function FlowerGarden({
   const [flyingFlowers, setFlyingFlowers] = useState<FlyingFlower[]>([]);
   const [placedFlowers, setPlacedFlowers] = useState<FlowerType[]>([]);
   const [justLandedKey, setJustLandedKey] = useState(0);
+  const [isPulsing, setIsPulsing] = useState(false);
   const [lastAddedLabel, setLastAddedLabel] = useState<string | null>(null);
 
   const total = GRADUATION_CONFIG.flowers.length;
   const count = collectedFlowers.length;
   const isWrappingFinale = count >= total && !bouquetCompleted;
-
-  useEffect(() => {
-    if (collectedFlowers.length === 0) {
-      setPlacedFlowers([]);
-      setFlyingFlowers([]);
-      setJustLandedKey(0);
-      setLastAddedLabel(null);
-    }
-  }, [collectedFlowers.length]);
+  const visiblePlacedFlowers = count === 0 ? [] : placedFlowers;
 
   useEffect(() => {
     if (bouquetCompleted) {
@@ -486,6 +480,8 @@ export function FlowerGarden({
           setFlyingFlowers((prev) => prev.filter((f) => f.id !== id));
           setPlacedFlowers((prev) => (prev.includes(id) ? prev : [...prev, id]));
           setJustLandedKey((k) => k + 1);
+          setIsPulsing(true);
+          setTimeout(() => setIsPulsing(false), 450);
           onPlaySfx("pop", Math.min(count, 2));
         }, 500);
       }
@@ -635,9 +631,10 @@ export function FlowerGarden({
               </AnimatePresence>
 
               <CenteredBouquetBuilder
-                placedFlowers={placedFlowers}
+                placedFlowers={visiblePlacedFlowers}
                 justLandedKey={justLandedKey}
                 isFinale={isWrappingFinale}
+                isPulsing={isPulsing}
               />
 
               {/* Soft shadow mound under centered bouquet */}

@@ -21,7 +21,7 @@ export interface PhotoMemoryItem {
   id: string;
   /** Optional real photo path in /public/assets/photos/. Leave empty to render the illustrated collectible diorama scene. */
   src?: string;
-  illustrationVariant?: "study" | "campus" | "diploma" | "sleepy" | "coffee" | "date";
+  illustrationVariant?: "study" | "campus" | "diploma";
   label: string;
   rotation: number;
   sticker: "cap" | "star" | "flower" | "diploma";
@@ -147,27 +147,6 @@ export const GRADUATION_CONFIG = {
       label: "Diploma Complete",
       rotation: -1.5,
       sticker: "diploma",
-    },
-    {
-      id: "sleepy-day",
-      illustrationVariant: "sleepy",
-      label: "Sleepy Day",
-      rotation: 2.2,
-      sticker: "star",
-    },
-    {
-      id: "coffee-day",
-      illustrationVariant: "coffee",
-      label: "Coffee Day",
-      rotation: -2.4,
-      sticker: "flower",
-    },
-    {
-      id: "date-day",
-      illustrationVariant: "date",
-      label: "Date Day",
-      rotation: 1.8,
-      sticker: "star",
     },
   ] as PhotoMemoryItem[],
   assets: {

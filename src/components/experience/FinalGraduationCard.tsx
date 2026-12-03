@@ -424,13 +424,14 @@ export function FinalGraduationCard({
               </svg>
 
               <GraduateCharacter
-                size={225}
+                size={218}
                 holdingBouquet
                 happyEyes
                 interactive
                 onPlaySfx={onPlaySfx}
                 onSparkle={onSparkle}
                 reducedMotion={reducedMotion}
+                className="max-h-[30dvh]"
               />
             </div>
 
