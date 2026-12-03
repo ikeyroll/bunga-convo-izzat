@@ -1,9 +1,9 @@
 export type FlowerType =
-  | "sunflower"
+  | "lavender"
+  | "pink-rose"
+  | "yellow-rose"
   | "white-daisy"
-  | "blue-hydrangea"
-  | "white-tulip"
-  | "cream-blossom";
+  | "blue-hydrangea";
 
 export interface CollectibleFlowerConfig {
   id: FlowerType;
@@ -21,7 +21,7 @@ export interface PhotoMemoryItem {
   id: string;
   /** Optional real photo path in /public/assets/photos/. Leave empty to render the illustrated collectible diorama scene. */
   src?: string;
-  illustrationVariant?: "study" | "campus" | "diploma";
+  illustrationVariant?: "study" | "campus" | "diploma" | "sleepy" | "coffee" | "date";
   label: string;
   rotation: number;
   sticker: "cap" | "star" | "flower" | "diploma";
@@ -67,54 +67,54 @@ export const GRADUATION_CONFIG = {
   tapsRequired: 3,
   flowers: [
     {
-      id: "sunflower",
-      label: "Sunflower",
+      id: "lavender",
+      label: "Lavender",
       x: 15,
       y: 27,
-      rotation: -8,
+      rotation: -10,
       swayDuration: 3.6,
       swayDelay: 0,
-      petalColor: "#F6D98E",
+      petalColor: "#C3A8E8",
+    },
+    {
+      id: "pink-rose",
+      label: "Pink Rose",
+      x: 50,
+      y: 10,
+      rotation: -4,
+      swayDuration: 3.4,
+      swayDelay: 0.6,
+      petalColor: "#F6B8C8",
+    },
+    {
+      id: "yellow-rose",
+      label: "Yellow Rose",
+      x: 85,
+      y: 27,
+      rotation: 8,
+      swayDuration: 4.1,
+      swayDelay: 0.4,
+      petalColor: "#F8DF8B",
     },
     {
       id: "white-daisy",
       label: "White Daisy",
-      x: 85,
-      y: 27,
-      rotation: 9,
-      swayDuration: 4.1,
-      swayDelay: 0.4,
+      x: 15,
+      y: 76,
+      rotation: -6,
+      swayDuration: 3.9,
+      swayDelay: 0.8,
       petalColor: "#FFFDF7",
     },
     {
       id: "blue-hydrangea",
       label: "Blue Hydrangea",
-      x: 15,
-      y: 76,
-      rotation: -5,
-      swayDuration: 3.9,
-      swayDelay: 0.8,
-      petalColor: "#CADDF5",
-    },
-    {
-      id: "white-tulip",
-      label: "White Tulip",
       x: 85,
       y: 76,
-      rotation: 7,
-      swayDuration: 4.4,
+      rotation: 6,
+      swayDuration: 4.3,
       swayDelay: 0.2,
-      petalColor: "#F5EDDB",
-    },
-    {
-      id: "cream-blossom",
-      label: "Cream Blossom",
-      x: 50,
-      y: 10,
-      rotation: 0,
-      swayDuration: 3.4,
-      swayDelay: 0.6,
-      petalColor: "#FFF5E1",
+      petalColor: "#A9C6F0",
     },
   ] as CollectibleFlowerConfig[],
   /**
@@ -147,6 +147,27 @@ export const GRADUATION_CONFIG = {
       label: "Diploma Complete",
       rotation: -1.5,
       sticker: "diploma",
+    },
+    {
+      id: "sleepy-day",
+      illustrationVariant: "sleepy",
+      label: "Sleepy Day",
+      rotation: 2.2,
+      sticker: "star",
+    },
+    {
+      id: "coffee-day",
+      illustrationVariant: "coffee",
+      label: "Coffee Day",
+      rotation: -2.4,
+      sticker: "flower",
+    },
+    {
+      id: "date-day",
+      illustrationVariant: "date",
+      label: "Date Day",
+      rotation: 1.8,
+      sticker: "star",
     },
   ] as PhotoMemoryItem[],
   assets: {
