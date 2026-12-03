@@ -117,7 +117,7 @@ export function MysteryBox({
           animate={boxAnimate}
           transition={boxTransition}
           whileTap={isOpening ? undefined : { scale: 0.93 }}
-          className="relative w-[274px] sm:w-[288px] aspect-square flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F6D98E]/80 rounded-3xl"
+          className="relative w-[290px] sm:w-[304px] aspect-square flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F6D98E]/80 rounded-3xl"
         >
           {/* Radiant golden light leaking on tap 2 & bursting on tap 3 */}
           <motion.div
@@ -150,24 +150,24 @@ export function MysteryBox({
             className="relative z-10 w-full h-full object-contain drop-shadow-[0_18px_24px_rgba(48,58,72,0.26)]"
           />
 
-          {/* Mini Chibi Preview tucked neatly inside the box's front left arch window */}
+          {/* Mini Chibi Preview centered neatly inside the box's front left arch window */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute z-20 left-[37%] top-[67%] -translate-x-1/2 -translate-y-1/2 w-[25%] h-[27%] flex items-center justify-center overflow-hidden rounded-t-full -rotate-[4deg]"
+            className="pointer-events-none absolute z-20 left-[32%] top-[71.5%] -translate-x-1/2 -translate-y-1/2 w-[21%] h-[24%] flex items-end justify-center overflow-hidden rounded-t-full rotate-[4deg]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={GRADUATION_CONFIG.assets.graduateCharacter}
               alt=""
               draggable={false}
-              className="w-full h-full object-contain drop-shadow-sm"
+              className="w-full h-full object-contain object-bottom drop-shadow-sm"
             />
           </div>
 
           {/* "★ Mystery Box ★" Ribbon Banner across bottom of arch window */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute z-30 left-[37%] top-[81%] -translate-x-1/2 -rotate-[5deg] px-2.5 py-0.5 rounded-full bg-gradient-to-b from-[#FFF3C4] to-[#EBC773] border border-[#FFFDF7] shadow-sm whitespace-nowrap"
+            className="pointer-events-none absolute z-30 left-[32.5%] top-[84%] -translate-x-1/2 rotate-[5deg] px-2.5 py-0.5 rounded-full bg-gradient-to-b from-[#FFF3C4] to-[#EBC773] border border-[#FFFDF7] shadow-sm whitespace-nowrap"
           >
             <span className="font-display text-[8.5px] font-bold text-[#4A3628] tracking-wide">
               ★ Mystery Box ★

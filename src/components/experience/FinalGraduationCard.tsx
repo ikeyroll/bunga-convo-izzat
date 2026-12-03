@@ -435,7 +435,7 @@ export function FinalGraduationCard({
                   }}
                 />
                 <GraduateCharacter
-                  size={152}
+                  size={168}
                   holdingBouquet
                   happyEyes
                   interactive

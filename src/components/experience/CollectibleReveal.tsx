@@ -66,7 +66,7 @@ export function CollectibleReveal({
           initial={{ scale: 0.4, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.75, ease: "easeOut" }}
-          className="pointer-events-none absolute w-64 h-64 rounded-full blur-2xl"
+          className="pointer-events-none absolute w-80 h-80 rounded-full blur-2xl"
           style={{
             background:
               "radial-gradient(circle, rgba(255,250,224,0.95) 0%, rgba(246,217,142,0.5) 45%, rgba(202,221,245,0) 76%)",
@@ -101,7 +101,7 @@ export function CollectibleReveal({
           className="relative z-20"
         >
           <GraduateCharacter
-            size={215}
+            size={285}
             interactive
             onPlaySfx={onPlaySfx}
             onSparkle={onSparkle}
@@ -114,7 +114,7 @@ export function CollectibleReveal({
           initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.25 }}
-          className="relative -mt-5 w-[240px] h-[44px] pointer-events-none z-10"
+          className="relative -mt-7 w-[276px] h-[48px] pointer-events-none z-10"
         >
           <svg viewBox="0 0 260 56" className="w-full h-full overflow-visible" fill="none">
             <ellipse cx="130" cy="46" rx="116" ry="12" fill="#303A48" fillOpacity="0.14" />

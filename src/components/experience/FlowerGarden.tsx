@@ -96,7 +96,7 @@ export function FlowerGarden({
       </header>
 
       {/* Interactive Miniature Flower Garden Playfield */}
-      <div className="relative flex-1 w-full min-h-0 my-1 flex items-end justify-center">
+      <div className="relative flex-1 w-full min-h-0 my-1 flex items-center justify-center">
         <Butterfly
           size={30}
           flip
@@ -131,10 +131,10 @@ export function FlowerGarden({
           );
         })}
 
-        {/* Graduate Collectible Character at bottom-center receiving the bouquet */}
-        <div className="relative z-20 flex flex-col items-center pb-1">
+        {/* Graduate Collectible Character big and centered in the middle receiving the bouquet */}
+        <div className="relative z-20 flex flex-col items-center justify-center pt-6">
           <GraduateCharacter
-            size={188}
+            size={248}
             holdingBouquet={bouquetCompleted}
             happyEyes={bouquetCompleted}
             reactSignal={reactSignal}
@@ -146,7 +146,7 @@ export function FlowerGarden({
           {/* Soft miniature garden grass mound */}
           <svg
             viewBox="0 0 260 34"
-            className="-mt-4 w-[220px] h-[28px] pointer-events-none"
+            className="-mt-5 w-[250px] h-[30px] pointer-events-none"
             fill="none"
           >
             <ellipse
