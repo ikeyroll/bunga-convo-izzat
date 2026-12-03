@@ -24,6 +24,15 @@ const FLOWER_ASSET_MAP: Record<FlowerType, string> = {
   "cream-blossom": "/assets/flowers/cream-blossom.webp",
 };
 
+/** Optical scale compensation so all 5 flowers appear identical in visual weight */
+const FLOWER_OPTICAL_SCALE: Record<FlowerType, number> = {
+  sunflower: 1.0,
+  "white-daisy": 1.04,
+  "blue-hydrangea": 1.04,
+  "white-tulip": 1.18,
+  "cream-blossom": 1.0,
+};
+
 export function InteractiveFlower({
   type,
   label,
@@ -102,8 +111,12 @@ export function InteractiveFlower({
         width={size}
         height={size}
         draggable={false}
-        style={{ width: size, height: size }}
-        className="relative z-10 object-contain drop-shadow-[0_10px_14px_rgba(48,58,72,0.2)]"
+        style={{
+          width: size,
+          height: size,
+          transform: `scale(${FLOWER_OPTICAL_SCALE[type]})`,
+        }}
+        className="relative z-10 object-contain drop-shadow-[0_10px_14px_rgba(48,58,72,0.22)]"
       />
     </motion.button>
   );

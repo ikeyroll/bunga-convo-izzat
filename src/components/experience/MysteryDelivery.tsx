@@ -148,6 +148,21 @@ export function MysteryDelivery({
             <span className="text-[#D5B36B] text-[11px]" aria-hidden="true">★</span>
           </span>
         </div>
+
+        {/* Personalized Recipient Pill: "For Khairol Izzat ♡" */}
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.45 }}
+          className="mt-1.5 inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full bg-[#FFFDF7]/85 border border-[#E5CFA0]/80 shadow-[0_4px_10px_rgba(48,58,72,0.1)]"
+        >
+          <span className="font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#8C6A2E]">
+            For
+          </span>
+          <span className="font-note text-[16px] font-bold text-[#4A3628] leading-tight">
+            {GRADUATION_CONFIG.recipient.shortName} ♡
+          </span>
+        </motion.div>
       </header>
 
       {/* ================= CENTERPIECE: Hero Mystery Box + Flanking Badges ================= */}

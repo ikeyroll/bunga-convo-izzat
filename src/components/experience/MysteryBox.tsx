@@ -192,14 +192,17 @@ export function MysteryBox({
             className="pointer-events-none absolute z-30 right-[2%] top-[42%] w-[64px] px-1.5 py-2 rounded-xl bg-gradient-to-b from-[#FFFDF7] to-[#F5EDDB] border-2 border-[#D5B36B] shadow-md text-center origin-top"
           >
             <span className="block w-1.5 h-1.5 rounded-full bg-[#D5B36B] mx-auto mb-1" />
+            <span className="block font-sans text-[7px] font-bold uppercase tracking-wider text-[#8C6A2E]">
+              To:
+            </span>
             <span className="block font-display text-[9px] leading-[1.12] font-bold text-[#4A3628]">
-              Diploma
+              Khairol
               <br />
-              Edition
+              Izzat
             </span>
             <span className="block my-1 h-[1px] w-8 mx-auto bg-[#D5B36B]/60" />
             <span className="block text-[6.5px] font-bold text-[#7A5E35] tracking-tight">
-              ★ Collectible ★
+              ★ Diploma ★
             </span>
           </motion.div>
         </motion.button>

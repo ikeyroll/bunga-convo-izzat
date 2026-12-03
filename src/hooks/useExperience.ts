@@ -87,7 +87,7 @@ export function useExperience() {
       if (next.length >= GRADUATION_CONFIG.flowers.length) {
         setTimeout(() => {
           setBouquetCompleted(true);
-        }, 550);
+        }, 1050);
       }
       return { added: true, total: next.length };
     },

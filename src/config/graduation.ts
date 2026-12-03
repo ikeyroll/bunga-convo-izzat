@@ -30,6 +30,7 @@ export interface PhotoMemoryItem {
 export const GRADUATION_CONFIG = {
   recipient: {
     greeting: "Congrats,",
+    shortName: "Khairol Izzat",
     fullName: "Khairol Izzat Firdaus Bin Khairol Hisam",
     occasion: "Diploma Graduation",
     editionLabel: "Diploma Edition",
@@ -69,7 +70,7 @@ export const GRADUATION_CONFIG = {
       id: "sunflower",
       label: "Sunflower",
       x: 15,
-      y: 23,
+      y: 27,
       rotation: -8,
       swayDuration: 3.6,
       swayDelay: 0,
@@ -79,7 +80,7 @@ export const GRADUATION_CONFIG = {
       id: "white-daisy",
       label: "White Daisy",
       x: 85,
-      y: 23,
+      y: 27,
       rotation: 9,
       swayDuration: 4.1,
       swayDelay: 0.4,
@@ -88,8 +89,8 @@ export const GRADUATION_CONFIG = {
     {
       id: "blue-hydrangea",
       label: "Blue Hydrangea",
-      x: 14,
-      y: 68,
+      x: 15,
+      y: 76,
       rotation: -5,
       swayDuration: 3.9,
       swayDelay: 0.8,
@@ -98,8 +99,8 @@ export const GRADUATION_CONFIG = {
     {
       id: "white-tulip",
       label: "White Tulip",
-      x: 86,
-      y: 68,
+      x: 85,
+      y: 76,
       rotation: 7,
       swayDuration: 4.4,
       swayDelay: 0.2,
